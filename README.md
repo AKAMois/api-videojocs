@@ -1,45 +1,45 @@
 # Videojocs API
 
-A small RESTful API built with Laravel for managing a video game catalog. It exposes CRUD-style JSON endpoints to list, search, create, and delete video game entries.
+API RESTful sencilla hecha con Laravel para gestionar un catálogo de videojuegos. Ofrece endpoints JSON de tipo CRUD para listar, buscar, crear y borrar videojuegos.
 
-## Live Demo
+## Demo en vivo
 
-- **API base URL:** _added after deployment_
-- **Example request:** `GET /api/videojocs`
+- **URL base de la API:** _se añadirá tras el despliegue_
+- **Ejemplo de petición:** `GET /api/videojocs`
 
-## Tech Stack
+## Tecnologías
 
 - [Laravel 12](https://laravel.com/) (PHP 8.2+)
-- [Laravel Sanctum](https://laravel.com/docs/sanctum) (installed, ready for token auth)
-- SQLite for local development / PostgreSQL in production
-- [Vite](https://vitejs.dev/) + Tailwind CSS for the default front-end scaffolding (not required to use the API)
+- [Laravel Sanctum](https://laravel.com/docs/sanctum) (instalado, listo para autenticación por token)
+- SQLite en desarrollo local / PostgreSQL en producción
+- [Vite](https://vitejs.dev/) + Tailwind CSS para el front-end por defecto (no es necesario para usar la API)
 
-## API Reference
+## Referencia de la API
 
-All endpoints are prefixed with `/api` and return JSON.
+Todos los endpoints llevan el prefijo `/api` y devuelven JSON.
 
-| Method | Endpoint | Description |
-|--------|----------|--------------|
-| GET | `/api/videojocs` | List all video games |
-| GET | `/api/videojocs/cerca?genere=RPG` | Search video games by genre |
-| GET | `/api/videojocs/{id}` | Get a single video game by ID |
-| POST | `/api/videojocs` | Create a new video game |
-| DELETE | `/api/videojocs/{id}` | Delete a video game by ID |
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/videojocs` | Lista todos los videojuegos |
+| GET | `/api/videojocs/cerca?genere=RPG` | Busca videojuegos por género |
+| GET | `/api/videojocs/{id}` | Obtiene un videojuego por su ID |
+| POST | `/api/videojocs` | Crea un videojuego nuevo |
+| DELETE | `/api/videojocs/{id}` | Borra un videojuego por su ID |
 
-### Video game fields
+### Campos de un videojuego
 
-| Field | Type | Description |
-|-------|------|--------------|
-| `titol` | string | Title of the game |
-| `genere` | string | Genre (e.g. RPG, FPS, Adventure) |
-| `plataforma` | string | Platform (e.g. PC, PS5, Xbox, Switch) |
-| `any_llancament` | integer | Release year |
-| `preu` | decimal | Price |
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `titol` | string | Título del juego |
+| `genere` | string | Género (p. ej. RPG, FPS, Aventura) |
+| `plataforma` | string | Plataforma (p. ej. PC, PS5, Xbox, Switch) |
+| `any_llancament` | integer | Año de lanzamiento |
+| `preu` | decimal | Precio |
 
-### Example: create a video game
+### Ejemplo: crear un videojuego
 
 ```bash
-curl -X POST https://<your-demo-url>/api/videojocs \
+curl -X POST https://<tu-url-de-demo>/api/videojocs \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
@@ -51,7 +51,7 @@ curl -X POST https://<your-demo-url>/api/videojocs \
   }'
 ```
 
-Response:
+Respuesta:
 
 ```json
 {
@@ -70,47 +70,47 @@ Response:
 }
 ```
 
-## Local Setup
+## Instalación en local
 
-Requirements: PHP 8.2+, Composer, Node.js (optional, only for the default asset scaffolding).
+Requisitos: PHP 8.2+, Composer, Node.js (opcional, solo para los assets por defecto).
 
 ```bash
-git clone <this-repo-url>
+git clone <url-de-este-repo>
 cd api-videojocs
 
 composer install
 cp .env.example .env
 php artisan key:generate
 
-# creates database/database.sqlite and runs migrations
+# crea database/database.sqlite y ejecuta las migraciones
 touch database/database.sqlite
 php artisan migrate
 
-# optional: seed 20 sample video games
+# opcional: carga 20 videojuegos de ejemplo
 php artisan db:seed --class=VideojocSeeder
 
 php artisan serve
 ```
 
-The API will be available at `http://localhost:8000/api/videojocs`.
+La API estará disponible en `http://localhost:8000/api/videojocs`.
 
-## Deployment
+## Despliegue
 
-This project is deployed on [Railway](https://railway.com) using its automatic PHP/Laravel build (Nixpacks + php-fpm + Caddy), with a managed PostgreSQL database for persistent storage.
+Este proyecto está desplegado en [Railway](https://railway.com) con su compilación automática de PHP/Laravel (Nixpacks + php-fpm + Caddy), y una base de datos PostgreSQL gestionada para el almacenamiento persistente.
 
-Key production environment variables:
+Variables de entorno principales en producción:
 
-| Variable | Value |
+| Variable | Valor |
 |----------|-------|
 | `APP_ENV` | `production` |
 | `APP_DEBUG` | `false` |
-| `APP_KEY` | generated with `php artisan key:generate --show` |
+| `APP_KEY` | generada con `php artisan key:generate --show` |
 | `DB_CONNECTION` | `pgsql` |
 | `DB_URL` | `${{Postgres.DATABASE_URL}}` |
 | `LOG_CHANNEL` | `stderr` |
 
-Migrations run automatically on each deploy via the pre-deploy hook in [`railway/init-app.sh`](railway/init-app.sh).
+Las migraciones se ejecutan automáticamente en cada despliegue mediante el hook previo al despliegue de [`railway/init-app.sh`](railway/init-app.sh).
 
-## License
+## Licencia
 
-This project is open-sourced software. The underlying [Laravel framework](https://laravel.com) is licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Este proyecto es software de código abierto. El [framework Laravel](https://laravel.com) en el que se basa tiene licencia [MIT](https://opensource.org/licenses/MIT).
